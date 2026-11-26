@@ -4,24 +4,26 @@ using TMPro;
 
 public class PowerUpUIManager : MonoBehaviour
 {
-    [SerializeField] private Transform powerup_panels;
-    private TMP_Text[] powerUpText;
 
-    void Start()
+    [SerializeField] private GameObject powerupPanel;
+    [SerializeField] private GameObject powerupPrefab;
+    [SerializeField] private GameObject[] powerupCatalogue = new GameObject[6];
+
+    public void populateUI()
     {
-        powerUpText = new TMP_Text[3];
-
-        for (int i = 0; i < powerUpText.Length; i++)
+        for (int i = 0; i < powerupCatalogue.Length; i++)
         {
-            Transform child = powerup_panels.Find("powerup" + i);
-            powerUpText[i] = child.GetComponentInChildren<TMP_Text>();
-            powerUpText[i].text = "";
+            powerupCatalogue[i] = Instantiate(powerupPrefab, powerupPanel.transform, false);
+            RectTransform buttonTranform = powerupCatalogue[i].GetComponent<RectTransform>();
+            buttonTranform.anchoredPosition += new Vector2(0, (-buttonTranform.sizeDelta.y * i));
+            TMP_Text name = powerupCatalogue[i].GetComponent<TMP_Text>();
+            name.text = "";
         }
-                
     }
 
     public void UpdatePowerUps(int _index, string _name)
     {
-        powerUpText[_index].text = _name;
+        TMP_Text name = powerupCatalogue[_index].GetComponent<TMP_Text>();
+        name.text = _name;
     }
 }

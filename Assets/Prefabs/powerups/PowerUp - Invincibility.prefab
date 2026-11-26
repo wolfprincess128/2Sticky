@@ -127,4 +127,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 264d8f07cea5b184d9de513cdf686724, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PowerUpComponent
-  referenceIndex: 1
+  referenceIndex: 3
+  cost: 300

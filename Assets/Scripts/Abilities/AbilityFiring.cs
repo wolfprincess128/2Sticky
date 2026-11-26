@@ -5,10 +5,10 @@ using System.Collections;
 public class AbilityFiring : MonoBehaviour
 {
     [SerializeField] private Ability ability;
-    private ShopTrigger bar;
+    private Global Global;
     void Start()
     {
-        bar = GameObject.Find("ShopTrigger").GetComponent<ShopTrigger>();
+        Global = GameObject.Find("player").GetComponent<Global>();
         StartCoroutine(ProjectileFire());
     }
 
@@ -16,10 +16,11 @@ public class AbilityFiring : MonoBehaviour
     {
         while(true)
         {
-            if (!bar.inShop)
+            if (!Global.inShop)
             {
                 GameObject projectile = Instantiate(ability.projectile, transform.position, transform.rotation);
                 Rigidbody rb = projectile.GetComponent<Rigidbody>();
+                Audiomanager.Instance.PlayClip(ability.projectileSound);
                 rb.AddForce(transform.forward * ability.projectileSpeed, ForceMode.Impulse);
             }
 

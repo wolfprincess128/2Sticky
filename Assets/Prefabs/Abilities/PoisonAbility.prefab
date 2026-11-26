@@ -155,6 +155,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4cb3411187b59bc4c9e2e5c0d7338be5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AbilityPoison
+  projectileSound: {fileID: 8300000, guid: c64b7b5635738a54a8ad91c22828cc8e, type: 3}
   projectile: {fileID: 8319232957419481021}
   projectileSpeed: 20
   projectileRate: 3

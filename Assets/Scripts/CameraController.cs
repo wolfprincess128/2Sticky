@@ -27,7 +27,6 @@ public class CameraController : MonoBehaviour
     void LateUpdate()
     {
         this.transform.position = playerPos.transform.position + Offset;
-
     }
 
     public void SwitchFOV()

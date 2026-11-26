@@ -16,7 +16,7 @@ public class PlayerController : MonoBehaviour
 
    Transform playerMove;
    Vector3 playerPos;
-   private ShopTrigger bar;
+   private Global Global;
    private Camera playerCamera;
    private void OnEnable()
    {
@@ -35,7 +35,7 @@ public class PlayerController : MonoBehaviour
     {
         playerMove = this.gameObject.GetComponent<Transform>();
         playerBody = GetComponent<Rigidbody>();
-        bar = GameObject.Find("ShopTrigger").GetComponent<ShopTrigger>();
+        Global = GameObject.Find("player").GetComponent<Global>();
         baseSpeed = 7f;
     }
     void FixedUpdate()
@@ -56,7 +56,7 @@ public class PlayerController : MonoBehaviour
         
         HandleSpeed();
 
-        if (bar.inShop) return;
+        if (Global.inShop) return;
         
         Vector2 direction = -lookInput;
 

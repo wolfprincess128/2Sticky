@@ -3,6 +3,7 @@ using System.Collections;
 
 public abstract class Ability : MonoBehaviour
 {
+    public AudioClip projectileSound;
     public GameObject projectile;
     public float projectileSpeed;
     private bool hasHitEnemy;

@@ -3,6 +3,8 @@ using UnityEngine;
 public class PowerUpComponent : MonoBehaviour
 {
     [SerializeField] private int referenceIndex;
+
+    [SerializeField] private int cost;
     PowerUpManager powerupManager;
     private void Start()
     {

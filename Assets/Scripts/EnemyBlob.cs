@@ -20,22 +20,22 @@ public class EnemyBlob : MonoBehaviour
     private PlayerHealth Health;
     private ScoreManager score;
     private PowerUpDropper powerup;
-    private ShopTrigger bar;
+    private Global Global;
 
     void Start()
     {
+        Global = GameObject.Find("player").GetComponent<Global>();
         playerTransform = GameObject.Find("player").GetComponent<Transform>();
         Health = GameObject.Find("player").GetComponent<PlayerHealth>();
         agent = this.gameObject.GetComponent<NavMeshAgent>();
         score = GameObject.Find("player").GetComponent<ScoreManager>();
         powerup = this.gameObject.GetComponent<PowerUpDropper>();
-        bar = GameObject.Find("ShopTrigger").GetComponent<ShopTrigger>();
     }
 
         void Update()
     {
         HandleSpeed();
-        if (bar.inShop)
+        if (Global.inShop)
         {
             agent.SetDestination(transform.position);
             Rigidbody rb = this.GetComponent<Rigidbody>();

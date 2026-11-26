@@ -4,6 +4,7 @@ public class PowerUp
 {
     public string powerupName;
     public float powerupDuration;
+    public int powerupPrice;
     public bool isActive;
     private float originalDuration;
 
@@ -13,11 +14,12 @@ public class PowerUp
         powerupDuration = 10;
     }
 
-    public PowerUp(string _name, float _duration)
+    public PowerUp(string _name, float _duration, int _price)
     {
         powerupName = _name;
         powerupDuration = _duration;
         originalDuration = _duration;
+        powerupPrice = _price;
     }
     public void CountDown()
     {

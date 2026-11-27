@@ -2,25 +2,35 @@ using UnityEngine;
 
 public class ScoreManager : MonoBehaviour
 {
+    public static ScoreManager Instance;
+    public float totalScore;
     public float currentscore;
-    [SerializeField] private float totalScore;
     public float multiplier;
-    private void Update()
+    private void Awake()
     {
-        UpdateTotal();
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        Instance = this;
+        DontDestroyOnLoad(gameObject);
     }
     public void AddScore(int _amount)
     {
         currentscore += _amount * multiplier;
-        Debug.Log("current: "+ currentscore + " max: " + totalScore);
+        UpdateTotal();
     }
     public void SubtractScore(int _amount)
     {
         currentscore -= _amount;
-        Debug.Log("current: "+ currentscore + " max: " + totalScore);
+        UpdateTotal();
     }
     private void UpdateTotal()
     {
+        if (currentscore < 0) currentscore = 0;
         if (currentscore > totalScore) totalScore = currentscore;
     }
 }
+

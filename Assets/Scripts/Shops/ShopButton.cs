@@ -2,29 +2,36 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 public class ShopButton : MonoBehaviour
 {
-    public GameObject powerUp;
-    private ScoreManager score;
+    public GameObject returnItem;
     private Transform playerTransform;
+    private BarManager bar;
     public int cost;
+    public int index;
     [SerializeField] private AudioClip buySound;
     [SerializeField] private AudioClip cantBuySound;
     void Start()
     {
-        score = GameObject.Find("player").GetComponent<ScoreManager>();
         playerTransform = GameObject.Find("player").GetComponent<Transform>();
+        bar = GameObject.Find("UserInterface").GetComponent<BarManager>();
     }
     public void BuyPowerUp()
     {
-        if (score.currentscore >= cost)
+        if (returnItem == null)
         {
-            score.currentscore -= cost;
             Audiomanager.Instance.PlayClip(buySound);
-            Instantiate(powerUp, playerTransform.position, Quaternion.identity);
+            bar.ShowDialogue(index);
+            return;
+        }
+        if (ScoreManager.Instance.currentscore >= cost)
+        {
+            ScoreManager.Instance.currentscore -= cost;
+            Audiomanager.Instance.PlayClip(buySound);
+            Instantiate(returnItem, playerTransform.position, Quaternion.identity);
         }
         else
         {
             Audiomanager.Instance.PlayClip(cantBuySound);
-            Debug.Log("ur broke omfg");
+            bar.ShowDialogue(4);
         }
     }
 }

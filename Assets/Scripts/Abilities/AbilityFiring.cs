@@ -4,11 +4,9 @@ using System.Collections;
 
 public class AbilityFiring : MonoBehaviour
 {
-    [SerializeField] private Ability ability;
-    private Global Global;
+    public Ability ability;
     void Start()
     {
-        Global = GameObject.Find("player").GetComponent<Global>();
         StartCoroutine(ProjectileFire());
     }
 
@@ -16,12 +14,12 @@ public class AbilityFiring : MonoBehaviour
     {
         while(true)
         {
-            if (!Global.inShop)
-            {
+            if (!Global.Instance.inShop)
+            {                
                 GameObject projectile = Instantiate(ability.projectile, transform.position, transform.rotation);
                 Rigidbody rb = projectile.GetComponent<Rigidbody>();
-                Audiomanager.Instance.PlayClip(ability.projectileSound);
                 rb.AddForce(transform.forward * ability.projectileSpeed, ForceMode.Impulse);
+                Destroy(projectile, 10);
             }
 
                 yield return new WaitForSeconds(ability.projectileRate);

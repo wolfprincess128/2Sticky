@@ -3,13 +3,14 @@ using System.Collections;
 
 public abstract class Ability : MonoBehaviour
 {
-    public AudioClip projectileSound;
+    public float projectileDamage;
     public GameObject projectile;
     public float projectileSpeed;
-    private bool hasHitEnemy;
     public float projectileRate;
-    [SerializeField] private float projectileDamage;
-    [SerializeField] private string weaponName;
+    private bool hasHitEnemy;
+    public string Name;
+    public int Price;
+    
     
     
     private void OnTriggerEnter(Collider other)
@@ -17,9 +18,7 @@ public abstract class Ability : MonoBehaviour
         bool damageApplied = ApplyDamage(other.gameObject);
 
         if (hasHitEnemy)
-        {
             return;
-        }
 
         if (damageApplied)
         {
@@ -28,16 +27,6 @@ public abstract class Ability : MonoBehaviour
             Destroy(gameObject);
         }
        
-    }
-
-    private void Start()
-    {
-        StartCoroutine(TimeOutProjectile());
-    }
-    IEnumerator TimeOutProjectile()
-    {
-        yield return new WaitForSeconds(projectileRate * 3);
-        Destroy(gameObject);     
     }
 
     private bool ApplyDamage(GameObject target)

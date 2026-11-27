@@ -155,11 +155,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c7772844b03d74f40a301e619c213655, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AbilityKnockback
-  projectileSound: {fileID: 8300000, guid: 7605757a28f322a419443f7d7f0a3394, type: 3}
+  projectileDamage: 5
   projectile: {fileID: 6947124180816044303}
   projectileSpeed: 10
-  projectileRate: 2
-  projectileDamage: 5
-  weaponName: 'Pushback Martini '
+  projectileRate: 1
+  Name: Kicking Off
+  Price: 2000
   knockbackForce: 10
-  knockbackLength: 0.5
+  knockbackLength: 0.3

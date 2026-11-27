@@ -4,13 +4,9 @@ using UnityEngine.UI;
 public class CameraController : MonoBehaviour
 {
     [SerializeField] private Transform playerPos;
-
     [SerializeField] private Vector3 Offset;
-
+    [SerializeField] private FOVstate[] FOVlevel = new FOVstate[6];
     private int state;
-
-    private FOVstate[] FOVlevel = new FOVstate[6];
-
     private CanvasGroup vignetteBorder;
     void Start()
     {

@@ -4,16 +4,15 @@ using UnityEngine.EventSystems;
 
 public class ShopTrigger : MonoBehaviour
 {
-    private Camera camShop;
+    [SerializeField] private Camera camShop;
     private Camera camMain;
-    private Global Global;
     private BarManager Bar;
+
+    [SerializeField] private int shopIndex;
 
     private void Start()
     {
-        camShop = GameObject.Find("ShopCam").GetComponent<Camera>();
         camMain = GameObject.Find("Camera").GetComponent<Camera>();
-        Global = GameObject.Find("player").GetComponent<Global>();
         Bar = GameObject.Find("UserInterface").GetComponent<BarManager>();
     }
 
@@ -21,10 +20,10 @@ public class ShopTrigger : MonoBehaviour
     {
         if (other.gameObject.tag == "Player")
         {
-            Global.inShop = true;
+            Global.Instance.inShop = true;
             camMain.enabled = false;
             camShop.enabled = true;
-            Bar.openBar();
+            Bar.openBar(shopIndex);
         }
     }
 
@@ -32,7 +31,7 @@ public class ShopTrigger : MonoBehaviour
     {
         if (other.gameObject.tag == "Player")
         {
-            Global.inShop = false;
+            Global.Instance.inShop = false;
             camMain.enabled = true;
             camShop.enabled = false;
             Bar.closeBar();

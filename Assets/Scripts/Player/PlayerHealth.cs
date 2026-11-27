@@ -10,5 +10,10 @@ public class PlayerHealth : MonoBehaviour
         {
             HP = HP - _damage;
         }
+        if (HP <= 0)
+        {
+            Global.Instance.isDead = true;
+            
+        }
     }
 }

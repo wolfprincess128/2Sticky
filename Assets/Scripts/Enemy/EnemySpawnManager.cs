@@ -6,21 +6,18 @@ public class EnemySpawnManager : MonoBehaviour
     [SerializeField] private GameObject[] spawnPoints;
     [SerializeField] private GameObject spawnType;
     [SerializeField] private float spawnDelay;
-
-    Global Global;
-
     IEnumerator SpawnEnemies()
     {
         while(true)
         {
-            if (Global.inShop)
+            if (Global.Instance.inShop)
             {
                 yield return null;
                 continue;
             }
             for (int i = 0; i < spawnPoints.Length; i++)
             {
-                if (spawnPoints[i] != null && !Global.inShop)
+                if (spawnPoints[i] != null)
                 {
                     Instantiate(spawnType, spawnPoints[i].transform.position, Quaternion.identity);
                     yield return new WaitForSeconds(spawnDelay);
@@ -28,9 +25,8 @@ public class EnemySpawnManager : MonoBehaviour
             }
         }
     }
-    void Start()
+        void Start()
     {
-        Global = GameObject.Find("player").GetComponent<Global>();
         StartCoroutine(SpawnEnemies());
     }
 }

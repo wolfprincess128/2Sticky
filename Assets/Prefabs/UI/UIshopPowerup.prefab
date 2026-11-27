@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 1965698902156631712}
   - component: {fileID: 114580807164487824}
   m_Layer: 5
-  m_Name: shopPowerup
+  m_Name: UIshopPowerup
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

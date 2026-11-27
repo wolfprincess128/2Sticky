@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 8516612102543849083}
   - component: {fileID: 150749669041571437}
   - component: {fileID: 565247257529327372}
+  - component: {fileID: -2130017246454160563}
   m_Layer: 3
   m_Name: Shop PowerUp - Instakill
   m_TagString: Untagged
@@ -29,7 +30,7 @@ Transform:
   m_GameObject: {fileID: 2472903450951884194}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 9, y: 0.19, z: 0}
+  m_LocalPosition: {x: 20.58, y: 1.19, z: 0}
   m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
   m_ConstrainProportionsScale: 1
   m_Children: []
@@ -128,4 +129,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PowerUpComponent
   referenceIndex: 4
-  cost: 1000
+--- !u!114 &-2130017246454160563
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2472903450951884194}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8c4b358373d11f84fa3711e058ce2b1c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PowerUp_InstaKill
+  Name: Ego Martini
+  Duration: 10
+  Price: 1500
+  isActive: 0

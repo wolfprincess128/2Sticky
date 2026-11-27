@@ -14,28 +14,25 @@ public class EnemyBlob : MonoBehaviour
 
     private NavMeshAgent agent;
     public static bool isSlowEffect;
+    public static bool isOneShot;
     private float speedMultiplier;
     private Transform playerTransform;
     private float distanceToPlayer;
     private PlayerHealth Health;
-    private ScoreManager score;
     private PowerUpDropper powerup;
-    private Global Global;
 
     void Start()
     {
-        Global = GameObject.Find("player").GetComponent<Global>();
         playerTransform = GameObject.Find("player").GetComponent<Transform>();
         Health = GameObject.Find("player").GetComponent<PlayerHealth>();
         agent = this.gameObject.GetComponent<NavMeshAgent>();
-        score = GameObject.Find("player").GetComponent<ScoreManager>();
         powerup = this.gameObject.GetComponent<PowerUpDropper>();
     }
 
         void Update()
     {
         HandleSpeed();
-        if (Global.inShop)
+        if (Global.Instance.inShop)
         {
             agent.SetDestination(transform.position);
             Rigidbody rb = this.GetComponent<Rigidbody>();
@@ -55,7 +52,7 @@ public class EnemyBlob : MonoBehaviour
             Debug.Log(Health.HP);
             Explosion.transform.parent = null;
             Explosion.SetActive(true);
-            score.SubtractScore(20);
+            ScoreManager.Instance.SubtractScore(20);
             Destroy(this.gameObject);
         }
     }
@@ -75,9 +72,9 @@ public class EnemyBlob : MonoBehaviour
     {
        health -= _damage;
 
-       if (health <= 0f)
+       if (health <= 0f || isOneShot)
        {
-        score.AddScore(20);
+        ScoreManager.Instance.AddScore(20);
         powerup.RollPowerup();
         Destroy(this.gameObject);
        } 

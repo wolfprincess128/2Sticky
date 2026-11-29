@@ -31,7 +31,7 @@ public abstract class Ability : MonoBehaviour
 
     private bool ApplyDamage(GameObject target)
     {
-        EnemyBlob enemy = target.GetComponent<EnemyBlob>();
+        EnemyBase enemy = target.GetComponent<EnemyBase>();
         if (enemy != null)
         {
             enemy.TakeDamage(projectileDamage);

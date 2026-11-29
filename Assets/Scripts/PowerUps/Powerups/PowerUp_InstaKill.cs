@@ -5,11 +5,11 @@ public class PowerUp_InstaKill : PowerUp
     
     protected override void doEffect()
     {
-        EnemyBlob.isOneShot = true;
+        EnemyBase.isOneShot = true;
     }
 
     protected override void endEffect()
     {
-        EnemyBlob.isOneShot = false;
+        EnemyBase.isOneShot = false;
     }
 }

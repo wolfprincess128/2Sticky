@@ -30,7 +30,7 @@ public class PowerUpManager : MonoBehaviour
         powerupUI.populateUI();
         for (int i = 0; i < powerUps.Length; i++)
         {
-            GameObject instance = Instantiate(powerupPrefab[i]);
+            GameObject instance = Instantiate(powerupPrefab[i], new Vector3(0,1000,0), Quaternion.identity);
             powerUps[i] = instance.GetComponent<PowerUp>();
         }
     }
@@ -81,7 +81,7 @@ public class PowerUpManager : MonoBehaviour
             {  
                 if (_Index == 0) camFOV.resetFOV();
                 else camFOV.SwitchFOV();
-                powerUps[_Index].isActive = true;
+                powerUps[_Index].Activate();
                 powerupCount[_Index]--;
                 Audiomanager.Instance.PlayClip(drinkSound);
                 Debug.Log("Your Powerup is !!! Active!!!");

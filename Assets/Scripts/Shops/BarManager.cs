@@ -65,6 +65,10 @@ public class BarManager : MonoBehaviour
     public void closeBar()
     {
         barUI.SetActive(false);
+        foreach (Transform child in barUI.transform)
+        {
+            Destroy(child.gameObject);
+        }
     }
 
     private void populateShop(int _shop, GameObject[] catalogue)

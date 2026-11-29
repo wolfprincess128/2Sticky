@@ -1,11 +1,18 @@
 using UnityEngine;
 using System.Collections;
-
+using System.Collections.Generic;
+public enum EnemyType
+{
+    regular,
+    big
+}
 public class EnemySpawnManager : MonoBehaviour
 {
     [SerializeField] private GameObject[] spawnPoints;
-    [SerializeField] private GameObject spawnType;
+    [SerializeField] private GameObject[] spawnType;
     [SerializeField] private float spawnDelay;
+    [SerializeField] protected EnemyType enemytype;
+    List<EnemyStats> enemystats = new List<EnemyStats>();
     IEnumerator SpawnEnemies()
     {
         while(true)
@@ -19,7 +26,7 @@ public class EnemySpawnManager : MonoBehaviour
             {
                 if (spawnPoints[i] != null)
                 {
-                    Instantiate(spawnType, spawnPoints[i].transform.position, Quaternion.identity);
+                    Instantiate(spawnType[i], spawnPoints[i].transform.position, Quaternion.identity);
                     yield return new WaitForSeconds(spawnDelay);
                 }
             }
@@ -27,6 +34,7 @@ public class EnemySpawnManager : MonoBehaviour
     }
         void Start()
     {
+        enemystats = EnemyCsvReader.Read("Assets/StreamingAssets/EnemyStats.csv");
         StartCoroutine(SpawnEnemies());
     }
 }

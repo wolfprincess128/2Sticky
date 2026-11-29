@@ -23,7 +23,7 @@ public class AbilityManager : MonoBehaviour
 
         for (int i = 0; i < Abilities.Length; i++)
         {
-            GameObject instance = Instantiate(abilitiesPrefab[i]);
+            GameObject instance = Instantiate(abilitiesPrefab[i], new Vector3(0,1000,0), Quaternion.identity);
             Abilities[i] = instance.GetComponent<Ability>();
         }
     }

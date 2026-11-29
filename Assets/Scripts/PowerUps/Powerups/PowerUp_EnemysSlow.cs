@@ -4,11 +4,11 @@ public class PowerUp_EnemySlow : PowerUp
 {
     protected override void doEffect()
     {
-        EnemyBlob.isSlowEffect = true;
+        EnemyBase.isSlowEffect = true;
     }
 
     protected override void endEffect()
     {
-        EnemyBlob.isSlowEffect = false;
+        EnemyBase.isSlowEffect = false;
     }
 }

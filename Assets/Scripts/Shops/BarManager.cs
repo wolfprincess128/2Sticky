@@ -65,6 +65,7 @@ public class BarManager : MonoBehaviour
     public void closeBar()
     {
         barUI.SetActive(false);
+        barTMP.text = "";
         foreach (Transform child in barUI.transform)
         {
             Destroy(child.gameObject);

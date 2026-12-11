@@ -73,7 +73,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: e021ef33f213b6547912d682eb7b13dc, type: 2}
+  - {fileID: 2100000, guid: d475c8fe2b7aacc4283e0d00467e6475, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -195,16 +195,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 20a6e065f0cb55941964f7271fbd1b48, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemySpin
-  enemyHealth: 10
-  enemyBaseSpeed: 2.5
-  enemyPointAward: 20
-  enemyPointDeduct: 20
-  enemyDamage: 1
   enemySlowSpeed: 0.75
-  enemyAttackDistance: 1.2
   Explosion: {fileID: 502718769437175392}
   Poison: {fileID: 4284929827760371426}
-  teleportDistance: 10
+  enemytype: 2
+  teleportDistance: 5
 --- !u!1001 &2169959552498431532
 PrefabInstance:
   m_ObjectHideFlags: 0

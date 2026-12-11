@@ -1,19 +1,25 @@
 using UnityEngine;
 using System.Collections;
-
+public enum EnemyType
+{
+    regular,
+    split,
+    spin
+}
 public abstract class EnemyBase : MonoBehaviour
 {
-    [SerializeField] protected float enemyHealth = 20f;
-    [SerializeField] protected float enemyBaseSpeed = 2.5f;
-    [SerializeField] protected int enemyPointAward = 20;
-    [SerializeField] protected int enemyPointDeduct = 20;
-    [SerializeField] protected int enemyDamage;
+    protected float enemyHealth = 20f;
+    protected float enemyBaseSpeed = 2.5f;
+    protected int enemyPointAward = 20;
+    protected int enemyPointDeduct = 20;
+    protected int enemyDamage;
     [SerializeField] protected float enemySlowSpeed = 0.75f;
-    [SerializeField] protected float enemyAttackDistance;
+    protected float enemyAttackDistance;
     public static bool isOneShot;
     public static bool isSlowEffect;
     [SerializeField] protected GameObject Explosion;
     [SerializeField] protected GameObject Poison;
+    [SerializeField] protected EnemyType enemytype;
 
     protected Transform playerTransform;
     protected PlayerHealth Health;
@@ -26,6 +32,18 @@ public abstract class EnemyBase : MonoBehaviour
         Health = GameObject.Find("player").GetComponent<PlayerHealth>();
         agent = this.gameObject.GetComponent<UnityEngine.AI.NavMeshAgent>();
         powerup = this.gameObject.GetComponent<PowerUpDropper>();
+        if (EnemySpawnManager.enemyDataMap.TryGetValue(enemytype, out EnemyStats stats))
+        {
+            enemyHealth = stats.enemyHealth;
+            enemyAttackDistance = stats.enemyAttackDistance;
+            enemyBaseSpeed = stats.enemySpeed;
+            enemyDamage = (int)stats.enemyDamage;
+            enemyPointAward = (int)stats.enemyPoints;
+        }
+        if (UnityEngine.AI.NavMesh.SamplePosition(transform.position, out UnityEngine.AI.NavMeshHit hit, 5.0f, UnityEngine.AI.NavMesh.AllAreas))
+        {
+        agent.Warp(hit.position);
+        }
     }
     protected virtual void Update()
     {

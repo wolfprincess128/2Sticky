@@ -73,7 +73,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: e021ef33f213b6547912d682eb7b13dc, type: 2}
+  - {fileID: 2100000, guid: 9e1764c2df07a97469ea6fcf6c64876e, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -195,15 +195,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 25aa1d371ed03e046bf211720a7f01aa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemySplit
-  enemyHealth: 3
-  enemyBaseSpeed: 2.5
-  enemyPointAward: 20
-  enemyPointDeduct: 20
-  enemyDamage: 1
   enemySlowSpeed: 0.75
-  enemyAttackDistance: 2
   Explosion: {fileID: 4237367994431953847, guid: d0e305ebd5047574baf62cd2b4724a36, type: 3}
   Poison: {fileID: 2696000649447047374, guid: 93145bcb250037144b878e8d3965511c, type: 3}
+  enemytype: 1
   enemyToSplit: {fileID: 5701758538023540818, guid: 622e281fb8d0f514ea8a513743bf68f7, type: 3}
 --- !u!1001 &2169959552498431532
 PrefabInstance:

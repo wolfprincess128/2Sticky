@@ -1,3 +1,4 @@
-﻿name,health,speed,damage,attackDist
-Killer Snail,20,2,0,3
-Exploder,20,5,15,3
+﻿name,health,speed,damage,attackDist,points,enemyType
+RegularGuy,12,2.5,1,1.2,20,regular
+Split,6,1.5,2,2,25,split
+Spin,9,3.25,1,1.2,35,spin

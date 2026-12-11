@@ -24,8 +24,11 @@ public static class EnemyCsvReader
             float enemySpeed = float.Parse(columns[2], CultureInfo.InvariantCulture);
             float enemyDamage = float.Parse(columns[3], CultureInfo.InvariantCulture);
             float enemyAttackDistance = float.Parse(columns[4], CultureInfo.InvariantCulture);
+            float points = float.Parse(columns[5], CultureInfo.InvariantCulture);
+            EnemyType enemyType = Enum.Parse<EnemyType>(columns[6]);
 
-            EnemyStats enemystats = new EnemyStats(enemyName, enemyHealth, enemySpeed, enemyDamage, enemyAttackDistance);
+
+            EnemyStats enemystats = new EnemyStats(enemyType, enemyName, enemyHealth, enemySpeed, enemyDamage, enemyAttackDistance, points);
             enemies.Add(enemystats);
         }
 
